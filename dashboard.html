@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - QR Code Pro</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+    <!-- Dashboard Nav -->
+    <nav class="dashboard-nav">
+        <div class="container">
+            <div class="nav-brand">
+                <h2>🎯 QR Code Pro</h2>
+            </div>
+            <div class="nav-user">
+                <span id="userName">Caricamento...</span>
+                <span class="badge" id="planBadge">FREE</span>
+                <button onclick="logout()" class="btn-secondary btn-small">Esci</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Content -->
+    <div class="dashboard">
+        <div class="container">
+            <!-- Stats Overview -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-content">
+                        <div class="stat-value" id="totalQRs">0</div>
+                        <div class="stat-label">QR Code Totali</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">👁️</div>
+                    <div class="stat-content">
+                        <div class="stat-value" id="totalScans">0</div>
+                        <div class="stat-label">Scansioni Totali</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📈</div>
+                    <div class="stat-content">
+                        <div class="stat-value" id="monthScans">0</div>
+                        <div class="stat-label">Questo Mese</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⭐</div>
+                    <div class="stat-content">
+                        <div class="stat-value" id="scanLimit">100</div>
+                        <div class="stat-label">Limite Mensile</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Upgrade Banner (for FREE users) -->
+            <div id="upgradeBanner" class="upgrade-banner" style="display:none;">
+                <div class="banner-content">
+                    <h3>🚀 Passa a PRO e sblocca tutto il potenziale!</h3>
+                    <p>QR illimitati • Analytics avanzate • QR dinamici • Export multipli</p>
+                </div>
+                <a href="pricing.html" class="btn-primary">Aggiorna a PRO</a>
+            </div>
+
+            <!-- Actions -->
+            <div class="actions-bar">
+                <h2>I Miei QR Code</h2>
+                <button onclick="showCreateModal()" class="btn-primary">
+                    ➕ Crea Nuovo QR
+                </button>
+            </div>
+
+            <!-- QR Codes List -->
+            <div id="qrList" class="qr-list">
+                <div class="loading">Caricamento QR code...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create QR Modal -->
+    <div id="createModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Crea Nuovo QR Code</h2>
+                <button onclick="closeCreateModal()" class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="createQRForm" onsubmit="createQR(event)">
+                    <div class="form-group">
+                        <label>Titolo *</label>
+                        <input type="text" id="qrTitle" required placeholder="Es: Menu Ristorante">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>URL di Destinazione *</label>
+                        <input type="url" id="qrUrl" required placeholder="https://example.com">
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Colore Principale</label>
+                            <input type="color" id="qrFgColor" value="#000000">
+                        </div>
+                        <div class="form-group">
+                            <label>Colore Sfondo</label>
+                            <input type="color" id="qrBgColor" value="#FFFFFF">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Stile</label>
+                        <select id="qrStyle">
+                            <option value="square">Quadrato</option>
+                            <option value="rounded">Arrotondato</option>
+                            <option value="dots">Puntini</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="qrDynamic">
+                            QR Dinamico (cambia URL senza rigenerare)
+                            <span class="premium-badge">PRO</span>
+                        </label>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" onclick="closeCreateModal()" class="btn-secondary">Annulla</button>
+                        <button type="submit" class="btn-primary">Crea QR Code</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- View QR Modal -->
+    <div id="viewModal" class="modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h2 id="viewTitle">QR Code</h2>
+                <button onclick="closeViewModal()" class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="qr-view-grid">
+                    <div class="qr-preview">
+                        <img id="viewQRImage" src="" alt="QR Code">
+                        <div class="qr-actions">
+                            <button onclick="downloadQR('png')" class="btn-secondary">📥 PNG</button>
+                            <button onclick="downloadQR('svg')" class="btn-secondary">📥 SVG</button>
+                            <button onclick="downloadQR('pdf')" class="btn-secondary">📥 PDF</button>
+                        </div>
+                    </div>
+                    <div class="qr-details">
+                        <div class="detail-item">
+                            <label>URL di Scansione</label>
+                            <div class="copy-field">
+                                <input type="text" id="viewScanUrl" readonly>
+                                <button onclick="copyToClipboard('viewScanUrl')" class="btn-icon">📋</button>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <label>Destinazione</label>
+                            <input type="text" id="viewDestUrl" readonly>
+                        </div>
+                        <div class="stats-row">
+                            <div class="mini-stat">
+                                <div class="mini-stat-value" id="viewScans">0</div>
+                                <div class="mini-stat-label">Scansioni</div>
+                            </div>
+                            <div class="mini-stat">
+                                <div class="mini-stat-value" id="viewDate">-</div>
+                                <div class="mini-stat-label">Creato</div>
+                            </div>
+                        </div>
+                        <div class="analytics-link">
+                            <button onclick="viewAnalytics()" class="btn-primary btn-full">
+                                📊 Vedi Analytics Dettagliate
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit QR Modal -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Modifica QR Code</h2>
+                <button onclick="closeEditModal()" class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="editQRForm" onsubmit="updateQR(event)">
+                    <div class="form-group">
+                        <label>Titolo *</label>
+                        <input type="text" id="editTitle" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>URL di Destinazione *</label>
+                        <input type="url" id="editUrl" required>
+                        <small id="editUrlNote" style="display:none; color: #888;">
+                            ℹ️ Solo QR dinamici possono modificare l'URL
+                        </small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="editActive">
+                            QR Code Attivo
+                        </label>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" onclick="closeEditModal()" class="btn-secondary">Annulla</button>
+                        <button type="submit" class="btn-primary">Salva Modifiche</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

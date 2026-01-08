@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Code Pro - Generatore QR Code Professionale con Analytics</title>
+    <meta name="description" content="Crea QR code personalizzati con analytics in tempo reale. Piano gratuito disponibile. Perfetto per ristoranti, eventi, marketing e business.">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h2>🎯 QR Code Pro</h2>
+            </div>
+            <div class="nav-links">
+                <a href="#features">Funzionalità</a>
+                <a href="#pricing">Prezzi</a>
+                <a href="#templates">Template</a>
+                <a href="login.html">Accedi</a>
+                <a href="register.html" class="btn-primary">Inizia Gratis</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Crea QR Code Professionali<br>Con Analytics in Tempo Reale</h1>
+                <p class="hero-subtitle">
+                    Genera, personalizza e traccia i tuoi QR code. Perfetto per ristoranti, eventi, marketing e business.
+                </p>
+                <div class="hero-cta">
+                    <a href="register.html" class="btn-primary btn-large">Inizia Gratis</a>
+                    <a href="#demo" class="btn-secondary btn-large">Prova il Generatore</a>
+                </div>
+                <p class="hero-note">✓ Nessuna carta richiesta  ✓ 3 QR code gratuiti  ✓ Setup in 2 minuti</p>
+            </div>
+            <div class="hero-image">
+                <div class="qr-demo">
+                    <div class="qr-placeholder">
+                        <svg viewBox="0 0 100 100" width="300" height="300">
+                            <rect width="100" height="100" fill="#fff"/>
+                            <rect x="10" y="10" width="15" height="15" fill="#000"/>
+                            <rect x="75" y="10" width="15" height="15" fill="#000"/>
+                            <rect x="10" y="75" width="15" height="15" fill="#000"/>
+                            <!-- Simplified QR pattern -->
+                            <g fill="#000">
+                                <rect x="30" y="20" width="5" height="5"/>
+                                <rect x="40" y="20" width="5" height="5"/>
+                                <rect x="50" y="20" width="5" height="5"/>
+                                <rect x="35" y="30" width="5" height="5"/>
+                                <rect x="45" y="30" width="5" height="5"/>
+                                <rect x="30" y="40" width="5" height="5"/>
+                                <rect x="50" y="40" width="5" height="5"/>
+                            </g>
+                        </svg>
+                    </div>
+                    <div class="analytics-badge">
+                        <span class="badge-pulse"></span>
+                        <span>123 scansioni oggi</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Free Generator Demo -->
+    <section id="demo" class="demo-section">
+        <div class="container">
+            <h2>Prova Subito - Nessuna Registrazione</h2>
+            <p>Inserisci un URL e genera il tuo QR code gratuitamente</p>
+            
+            <div class="generator-demo">
+                <div class="input-group">
+                    <input type="url" id="demoUrl" placeholder="https://tuosito.com" class="input-large">
+                    <button onclick="generateDemo()" class="btn-primary btn-large">Genera QR Code</button>
+                </div>
+                <div id="demoResult" class="demo-result" style="display:none;">
+                    <div class="demo-qr">
+                        <canvas id="demoCanvas"></canvas>
+                    </div>
+                    <div class="demo-actions">
+                        <button onclick="downloadDemo()" class="btn-secondary">Scarica PNG</button>
+                        <p class="upgrade-hint">
+                            ⭐ <a href="register.html">Crea un account</a> per personalizzazione avanzata e analytics
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features-section">
+        <div class="container">
+            <h2>Tutto Quello Che Ti Serve</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🎨</div>
+                    <h3>Personalizzazione Completa</h3>
+                    <p>Colori custom, logo al centro, stili diversi (quadrati, rotondi, dots). Il tuo brand, ovunque.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Analytics in Tempo Reale</h3>
+                    <p>Scopri chi scansiona, da dove, con quale dispositivo. Dati geografici e statistiche dettagliate.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔄</div>
+                    <h3>QR Dinamici</h3>
+                    <p>Cambia la destinazione senza rigenerare il QR. Perfetto per campagne marketing.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💾</div>
+                    <h3>Export Multipli</h3>
+                    <p>Scarica in PNG, SVG e PDF. Perfetti per stampa professionale e web.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Veloce e Affidabile</h3>
+                    <p>Generazione istantanea, hosting sicuro, uptime 99.9%. I tuoi QR sempre funzionanti.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔌</div>
+                    <h3>API per Sviluppatori</h3>
+                    <p>Integra la generazione QR nel tuo software. Documentazione completa inclusa.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="pricing-section">
+        <div class="container">
+            <h2>Piani Semplici e Trasparenti</h2>
+            <p>Inizia gratis, passa a PRO quando sei pronto</p>
+            
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <div class="plan-name">FREE</div>
+                    <div class="plan-price">€0<span>/mese</span></div>
+                    <ul class="plan-features">
+                        <li>✓ 3 QR code</li>
+                        <li>✓ 100 scansioni/mese</li>
+                        <li>✓ Personalizzazione base</li>
+                        <li>✓ Download PNG</li>
+                        <li>✗ Analytics</li>
+                        <li>✗ QR dinamici</li>
+                    </ul>
+                    <a href="register.html" class="btn-secondary btn-full">Inizia Gratis</a>
+                </div>
+
+                <div class="pricing-card featured">
+                    <div class="plan-badge">PIÙ POPOLARE</div>
+                    <div class="plan-name">PRO</div>
+                    <div class="plan-price">€9.90<span>/mese</span></div>
+                    <ul class="plan-features">
+                        <li>✓ QR code <strong>illimitati</strong></li>
+                        <li>✓ Scansioni <strong>illimitate</strong></li>
+                        <li>✓ Personalizzazione completa</li>
+                        <li>✓ Analytics dettagliate</li>
+                        <li>✓ QR dinamici</li>
+                        <li>✓ Export PNG, SVG, PDF</li>
+                        <li>✓ API access</li>
+                    </ul>
+                    <a href="register.html?plan=pro" class="btn-primary btn-full">Inizia PRO</a>
+                </div>
+
+                <div class="pricing-card">
+                    <div class="plan-name">BUSINESS</div>
+                    <div class="plan-price">€29<span>/mese</span></div>
+                    <ul class="plan-features">
+                        <li>✓ Tutto in PRO</li>
+                        <li>✓ White label</li>
+                        <li>✓ Team collaboration</li>
+                        <li>✓ Supporto prioritario</li>
+                        <li>✓ Custom domain</li>
+                        <li>✓ SLA garantito</li>
+                    </ul>
+                    <a href="register.html?plan=business" class="btn-secondary btn-full">Inizia BUSINESS</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Use Cases -->
+    <section class="use-cases-section">
+        <div class="container">
+            <h2>Perfetto Per Ogni Business</h2>
+            <div class="use-cases-grid">
+                <div class="use-case">
+                    <h3>🍕 Ristoranti</h3>
+                    <p>Menu digitali, prenotazioni, recensioni Google. Aggiorna il menu senza ristampare.</p>
+                </div>
+                <div class="use-case">
+                    <h3>🎉 Eventi</h3>
+                    <p>Biglietti, check-in, info evento. Traccia le presenze in tempo reale.</p>
+                </div>
+                <div class="use-case">
+                    <h3>🏪 Retail</h3>
+                    <p>Prodotti, promozioni, loyalty program. Porta i clienti dal fisico all'online.</p>
+                </div>
+                <div class="use-case">
+                    <h3>📱 Marketing</h3>
+                    <p>Landing page, campagne social, tracking ROI. Ottimizza le conversioni.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Pronto a Iniziare?</h2>
+            <p>Unisciti a centinaia di business che usano QR Code Pro</p>
+            <a href="register.html" class="btn-primary btn-large">Crea Account Gratuito</a>
+            <p class="cta-note">Nessuna carta richiesta • Cancella quando vuoi • Setup in 2 minuti</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>QR Code Pro</h4>
+                    <p>Generatore QR Code professionale con analytics</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Prodotto</h4>
+                    <a href="#features">Funzionalità</a>
+                    <a href="#pricing">Prezzi</a>
+                    <a href="#templates">Template</a>
+                    <a href="/docs">API Docs</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Azienda</h4>
+                    <a href="#">Chi Siamo</a>
+                    <a href="#">Contatti</a>
+                    <a href="#">Privacy</a>
+                    <a href="#">Termini</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Supporto</h4>
+                    <a href="#">FAQ</a>
+                    <a href="#">Guide</a>
+                    <a href="#">Contattaci</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 QR Code Pro. Tutti i diritti riservati.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+    <script src="js/landing.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accedi - QR Code Pro</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+<body class="auth-page">
+    <div class="auth-container">
+        <div class="auth-box">
+            <div class="auth-header">
+                <h1>🎯 QR Code Pro</h1>
+                <h2>Benvenuto!</h2>
+                <p>Accedi al tuo account</p>
+            </div>
+            
+            <form id="loginForm" onsubmit="login(event)" class="auth-form">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="email" required placeholder="tuo@email.com">
+                </div>
+                
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="password" required placeholder="••••••••">
+                </div>
+                
+                <div id="errorMessage" class="error-message" style="display:none;"></div>
+                
+                <button type="submit" class="btn-primary btn-full btn-large">
+                    Accedi
+                </button>
+            </form>
+            
+            <div class="auth-footer">
+                <p>Non hai un account? <a href="register.html">Registrati gratis</a></p>
+                <p><a href="index.html">← Torna alla home</a></p>
+            </div>
+        </div>
+    </div>
+    
+    <script src="js/auth.js"></script>
+</body>
+</html>
