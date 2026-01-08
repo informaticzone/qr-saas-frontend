@@ -17,8 +17,21 @@
             <div class="nav-user">
                 <span id="userName">Caricamento...</span>
                 <span class="badge" id="planBadge">FREE</span>
-                <a href="admin.html" id="adminLink" style="display:none; margin-right: 10px;" class="btn-secondary btn-small">🛡️ Admin</a>
-                <button onclick="logout()" class="btn-secondary btn-small">Esci</button>
+                <a href="admin.html" id="adminLink" style="display:none; margin-right: 10px;" class="btn-primary btn-small">🛡️ Admin Panel</a>
+                
+                <!-- User Dropdown Menu -->
+                <div class="user-dropdown">
+                    <button class="btn-secondary btn-small dropdown-toggle" onclick="toggleUserMenu()">
+                        ⚙️ Account
+                    </button>
+                    <div class="dropdown-menu" id="userDropdownMenu">
+                        <a href="profile.html" class="dropdown-item">👤 Il Mio Profilo</a>
+                        <a href="settings.html" class="dropdown-item">⚙️ Impostazioni</a>
+                        <a href="billing.html" class="dropdown-item">💳 Fatturazione</a>
+                        <div class="dropdown-divider"></div>
+                        <a href="#" onclick="logout(); return false;" class="dropdown-item">🚪 Esci</a>
+                    </div>
+                </div>
             </div>
         </div>
     </nav>

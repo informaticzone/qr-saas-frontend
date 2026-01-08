@@ -420,6 +420,22 @@ function logout() {
     window.location.href = 'login.html';
 }
 
+// Toggle user dropdown menu
+function toggleUserMenu() {
+    const menu = document.getElementById('userDropdownMenu');
+    menu.classList.toggle('show');
+}
+
+// Close dropdown when clicking outside
+document.addEventListener('click', function(event) {
+    const dropdown = document.querySelector('.user-dropdown');
+    const menu = document.getElementById('userDropdownMenu');
+    
+    if (dropdown && !dropdown.contains(event.target)) {
+        menu.classList.remove('show');
+    }
+});
+
 // Close modals on outside click
 window.onclick = function(event) {
     if (event.target.classList.contains('modal')) {
