@@ -33,6 +33,11 @@ async function loadUserData() {
         document.getElementById('userName').textContent = currentUser.full_name || currentUser.email;
         document.getElementById('planBadge').textContent = currentUser.subscription_plan.toUpperCase();
         
+        // Show admin link if user is admin
+        if (currentUser.role === 'admin') {
+            document.getElementById('adminLink').style.display = 'inline-block';
+        }
+        
         // Show upgrade banner for FREE users
         if (currentUser.subscription_plan === 'free') {
             document.getElementById('upgradeBanner').style.display = 'flex';
